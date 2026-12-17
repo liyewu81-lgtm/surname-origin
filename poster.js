@@ -170,7 +170,7 @@ function drawPosterCanvas(s, config, qrImg) {
   });
 
   // 底部：二维码与引导语
-  const qrSize = 210;
+  const qrSize = 215; // 43 像素的 5 倍，微信建议按 43 的整数倍缩放
   const qrY = POSTER_H - 110 - qrSize;
 
   // 互动语：放在起源段落与底部之间的空白处，引人去查自己的姓
