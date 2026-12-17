@@ -2,34 +2,57 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>姓氏溯源</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>姓氏溯源 · 查查你的姓氏从哪里来</title>
+  <meta name="description" content="输入你的姓氏，看看它的起源、郡望堂号和同姓先贤，生成专属姓氏名片。">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>姓氏溯源</h1>
-    <p class="subtitle">输入一个姓氏，了解它的起源、郡望堂号与历史名人</p>
-    <form id="search-form" autocomplete="off">
-      <input id="search-input" type="text" placeholder="例如：吴、李，或拼音 wu" aria-label="姓氏">
-      <button type="submit">查询</button>
-    </form>
-  </header>
+  <div class="page">
+    <header class="hero">
+      <p class="brand" id="brand"></p>
+      <h1>姓氏溯源</h1>
+      <p class="slogan">问祖寻根，一姓一源流</p>
+      <form id="search-form" autocomplete="off">
+        <input id="search-input" type="text" maxlength="12" placeholder="输入你的姓或姓名" aria-label="姓氏">
+        <button type="submit">寻根</button>
+      </form>
+      <p class="hint">如：吴、欧阳、王小明，或拼音 wu</p>
+    </header>
 
-  <main>
+    <section id="loading" class="loading" hidden>
+      <div class="scroll-anim">
+        <span class="book"><span>族</span><span>谱</span></span>
+        <span class="seal-stamp" id="loading-seal"></span>
+      </div>
+      <p id="loading-text">正在翻阅族谱……</p>
+    </section>
+
     <section id="result" aria-live="polite"></section>
 
     <section class="all">
-      <h2>已收录的姓氏</h2>
+      <h2>已收录 <span id="count"></span> 个姓氏</h2>
       <div id="surname-list"></div>
     </section>
-  </main>
 
-  <footer>
-    资料综合常见姓氏典籍与族谱的通行说法。同一姓氏往往有多个来源，内容仅供参考。
-  </footer>
+    <footer>
+      资料综合常见姓氏典籍与族谱的通行说法。<br>同一姓氏往往有多个来源，内容仅供参考。
+    </footer>
+  </div>
 
+  <div id="poster-modal" class="modal" hidden>
+    <div class="modal-body">
+      <p class="modal-tip">长按图片保存，分享给亲友</p>
+      <img id="poster-img" alt="姓氏名片">
+      <p id="poster-note" class="modal-note" hidden></p>
+      <button type="button" id="poster-close" class="ghost">关闭</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
   <script src="data.js"></script>
+  <script src="poster.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
