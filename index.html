@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>姓氏溯源</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>姓氏溯源</h1>
+    <p class="subtitle">输入一个姓氏，了解它的起源、郡望堂号与历史名人</p>
+    <form id="search-form" autocomplete="off">
+      <input id="search-input" type="text" placeholder="例如：吴、李，或拼音 wu" aria-label="姓氏">
+      <button type="submit">查询</button>
+    </form>
+  </header>
+
+  <main>
+    <section id="result" aria-live="polite"></section>
+
+    <section class="all">
+      <h2>已收录的姓氏</h2>
+      <div id="surname-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    资料综合常见姓氏典籍与族谱的通行说法。同一姓氏往往有多个来源，内容仅供参考。
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
